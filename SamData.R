@@ -140,3 +140,9 @@ deerexample_sftim <- st_as_sftime(
 )
 
 plot(deerexample_sftim)
+
+plot(deerexample_sftim, tcuts = as.POSIXct(c("2011-11-01",
+                                             "2012-05-01",
+                                             "2012-06-01",
+                                             "2012-07-01",
+                                             "2013-12-18")))
