@@ -124,3 +124,12 @@ class(Deerexample_sf[1,"Time",drop = TRUE]) # After drop the geometry we can see
 TimeSelectionVect <- Deerexample_sf$Time > as.POSIXct("2012-05-01") & Deerexample_sf$Time < as.POSIXct("2012-05-31")
 Deer2012May <- Deerexample_sf[TimeSelectionVect,]
 write_sf(obj = Deer2012May, dsn = "Deerexample2012May.gpkg")
+
+## Import data
+FromSHP <- st_read("deerexample.shp")
+Roads <- st_read("roadnetwork.shp")
+
+## Try another package
+install.packages("sftime")
+library(sf)
+library(sftime)
