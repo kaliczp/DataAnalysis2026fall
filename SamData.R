@@ -133,3 +133,10 @@ Roads <- st_read("roadnetwork.shp")
 install.packages("sftime")
 library(sf)
 library(sftime)
+
+deerexample_sftim <- st_as_sftime(
+  Deerexample_sf,
+  time_column_name = "Time"
+)
+
+plot(deerexample_sftim)
