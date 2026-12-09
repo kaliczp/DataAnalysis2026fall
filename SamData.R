@@ -113,3 +113,14 @@ points(Deerexample_sf[1:100,"ID"])
 write_sf(obj = Deerexample_sf, dsn = "Deerexample.gpkg")
 write_sf(Deerexample_sf[1:100,"ID"], "Deer100.gpkg")
 ## See in QGIS
+## Sam solved it.
+write_sf(obj = Deerexample_sf, dsn = "Deerexample.gpkg")
+write_sf(obj = Deerexample_sf[1:100,], dsn = "Deerexample.gpkg")
+
+### Lets get a time dependent intervall
+summary(Deerexample_sf$Time)
+## Which type of time?
+class(Deerexample_sf[1,"Time",drop = TRUE]) # After drop the geometry we can see the class of time
+TimeSelectionVect <- Deerexample_sf$Time > as.POSIXct("2012-05-01") & Deerexample_sf$Time < as.POSIXct("2012-05-31")
+Deer2012May <- Deerexample_sf[TimeSelectionVect,]
+write_sf(obj = Deer2012May, dsn = "Deerexample2012May.gpkg")
